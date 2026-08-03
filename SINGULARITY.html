@@ -855,8 +855,9 @@ class SingularityEngine {
       if (this.scheduled.has(b)) continue;
       const tTrack = b * this.beat;
       if (tTrack < from - 0.001 || tTrack >= this.duration) continue;
-      const when = this.ctx.currentTime + (tTrack - tNow);
-      if (when < this.ctx.currentTime - 0.02) continue;
+      let when = this.ctx.currentTime + (tTrack - tNow);
+      if (when < this.ctx.currentTime - 0.05) continue;
+      if (when < this.ctx.currentTime + 0.02) when = this.ctx.currentTime + 0.02;
       this.scheduled.add(b);
       const sec = this.sectionAt(tTrack);
       const beatInBar = b % 4;
