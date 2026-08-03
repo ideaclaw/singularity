@@ -592,6 +592,8 @@ async function initYouTube() {
           resolve();
         },
         onStateChange: (e) => {
+          // Only drive transport UI while YouTube is the active source
+          if (state.source !== "youtube") return;
           state.playing = e.data === YT.PlayerState.PLAYING;
           ui.playBtn.textContent = state.playing ? "PAUSE" : "PLAY";
           if (e.data === YT.PlayerState.ENDED) {
@@ -1391,8 +1393,13 @@ function toggleFullscreen() {
 // UI bindings
 ui.enterBtn.addEventListener("click", async () => {
   boot.classList.add("hide");
+<<<<<<< Updated upstream
   ensureAudioCtx();
   ui.ytBtn.classList.add("active");
+=======
+  const ctx = ensureAudioCtx();
+  try { await ctx.resume(); } catch (_) {}
+>>>>>>> Stashed changes
   toast("ENGAGING SINGULARITY");
   try {
     if (state.yt && state.ytReady) {
